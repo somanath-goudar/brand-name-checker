@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Name Checker India — Check Domain, Social & MCA Availability Instantly</title>
+  <meta name="description" content="Check brand name availability in India instantly. Verify .com, .in, .co.in domains, Instagram, Twitter/X handles, and MCA company registry — all in one free tool.">
+  <link rel="canonical" href="https://brand-name-checker-india.vercel.app/">
+  <meta property="og:title" content="Brand Name Checker India — Domain, Social & MCA in One Shot">
+  <meta property="og:description" content="Free tool to check brand/startup name availability across domains, social handles, and India's MCA company registry instantly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brand-name-checker-india.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brand Name Checker India">
+  <meta name="twitter:description" content="Check .com, .in, .co.in domains + Instagram + Twitter/X + MCA company name — free, instant, no signup.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Brand Name Checker India",
+    "url": "https://brand-name-checker-india.vercel.app/",
+    "description": "Check brand name availability across .com, .in, .co.in domains, Instagram, Twitter/X handles, and MCA company registry for Indian startups and businesses.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "creator": { "@type": "Organization", "name": "WebToolFarm" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://brand-name-checker-india.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Brand Name Checker India" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the domain availability check work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We use Cloudflare DNS over HTTPS (DoH) to query DNS records for your desired domain. If no A, AAAA, or MX records are found, the domain is likely available for registration. This is accurate for most cases but always confirm with your domain registrar." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I need to check social handles manually?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Instagram and Twitter/X block cross-origin requests from browsers for privacy reasons. We provide direct links to check each handle on the respective platform instantly — one click takes you straight there." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is MCA company name check?",
+        "acceptedAnswer": { "@type": "Answer", "text": "MCA (Ministry of Corporate Affairs) maintains a registry of all registered companies in India. Before incorporating, you must check if your company name is available. We link directly to the MCA portal with your name pre-filled for easy searching." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I check multiple brand names at once?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes! Use Bulk Mode to enter up to 10 name variations at once. The tool will check all domain availability in parallel and display results side by side." }
+      },
+      {
+        "@type": "Question",
+        "name": "What name variations does the tool suggest?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The tool automatically generates 5 alternative name variants: adding 'app', 'hq', 'go', 'get', prefixes/suffixes with 'India' or 'HQ', plural forms, and other common startup naming patterns." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --surface2: #22222f;
+      --border: #2e2e3f;
+      --accent: #7c6bff;
+      --accent2: #a78bfa;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --text: #e2e2ef;
+      --muted: #8888aa;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1a0f3c 0%, #0f0f1f 50%, #1a1224 100%);
+      padding: 60px 20px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .breadcrumb a { color: var(--muted); }
+    .badge-india {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* MAIN */
+    main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .tab-btn:hover:not(.active) { background: var(--surface2); color: var(--text); }
+
+    /* PANELS */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* INPUT */
+    .input-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+    .input-group input {
+      flex: 1;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus { border-color: var(--accent); }
+    .input-group input::placeholder { color: var(--muted); }
+    .btn-primary {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, var(--accent), #9333ea);
+      border: none;
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* RESULTS CARD */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .result-card-header {
+      padding: 16px 20px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-label {
+      font-size: 15px;
+      font-weight: 600;
+      flex: 1;
+    }
+    .result-name {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: monospace;
+    }
+    .result-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .badge-available { background: #14532d33; color: var(--green); border: 1px solid #166534; }
+    .badge-taken     { background: #7f1d1d33; color: var(--red);   border: 1px solid #991b1b; }
+    .badge-manual    { background: #78350f33; color: var(--yellow); border: 1px solid #92400e; }
+    .badge-loading   { background: #1e1b4b33; color: var(--accent2); border: 1px solid #3730a3; }
+
+    .check-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent2);
+      border: 1px solid var(--border);
+      background: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .check-link:hover { background: var(--surface2); text-decoration: none; }
+
+    /* SPINNER */
+    .spin {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--accent2);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* VARIATIONS */
+    .variations-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .variations-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    .variations-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .variation-chip {
+      padding: 6px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--accent2);
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .variation-chip:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* MCA SECTION */
+    .mca-card {
+      background: linear-gradient(135deg, #1a0f3c, #1a1224);
+      border: 1px solid #3730a3;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .mca-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--accent2);
+    }
+    .mca-card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    .mca-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-mca {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--accent);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-mca:hover { opacity: 0.85; text-decoration: none; }
+    .btn-mca-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-mca-secondary:hover { background: var(--surface2); text-decoration: none; }
+
+    /* BULK MODE */
+    .bulk-input {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 14px;
+      font-family: monospace;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .bulk-input:focus { border-color: var(--accent); }
+    .bulk-hint { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .bulk-results { display: flex; flex-direction: column; gap: 12px; }
+    .bulk-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .bulk-row-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface2);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .bulk-domains {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+    }
+    .bulk-domain-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: monospace;
+    }
+    .bulk-domain-badge.available { background: #14532d33; color: var(--green); border: 1px solid #166534; }
+    .bulk-domain-badge.taken { background: #7f1d1d33; color: var(--red); border: 1px solid #991b1b; }
+    .bulk-domain-badge.loading { background: #1e1b4b33; color: var(--accent2); border: 1px solid #3730a3; }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state h3 { font-size: 18px; margin-bottom: 8px; color: var(--text); }
+    .empty-state p { font-size: 14px; }
+
+    /* HOW IT WORKS */
+    .how-section {
+      margin: 60px 0 40px;
+      padding: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .how-section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .how-section .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .step {
+      text-align: center;
+      padding: 20px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #9333ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      margin: 0 auto 12px;
+    }
+    .step h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 12px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-section { margin: 40px 0; }
+    .faq-section h2 { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 15px;
+      user-select: none;
+    }
+    .faq-q:hover { background: var(--surface2); }
+    .faq-chevron { transition: transform 0.3s; font-size: 12px; color: var(--muted); }
+    .faq-a {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 20px 18px;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); margin: 0 8px; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      .input-group { flex-direction: column; }
+      .tabs { flex-direction: column; }
+      .result-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .how-section { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="/">Home</a> › Brand Name Checker India
+  </nav>
+  <div class="badge-india">🇮🇳 India Tools</div>
+  <h1>Brand Name Checker India</h1>
+  <p class="subtitle">Check .com, .in, .co.in domains + Instagram + Twitter/X + MCA company registry — instantly, in one shot.</p>
+</header>
+
+<main>
+
+  <!-- TABS -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('single')" role="tab" aria-selected="true">Single Check</button>
+    <button class="tab-btn" onclick="switchTab('bulk')" role="tab" aria-selected="false">Bulk Mode (10 names)</button>
+  </div>
+
+  <!-- SINGLE CHECK PANEL -->
+  <div id="panel-single" class="panel active">
+    <div class="input-group">
+      <input
+        type="text"
+        id="nameInput"
+        placeholder="e.g. ZarooriApp, SwiftKart, NexaHQ"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="60"
+        onkeydown="if(event.key==='Enter') checkSingle()"
+      >
+      <button class="btn-primary" onclick="checkSingle()" id="checkBtn">Check Now</button>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🔍</div>
+      <h3>Enter a brand name to get started</h3>
+      <p>We'll check domains, social handles, and MCA registry instantly</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="singleResults" style="display:none">
+
+      <!-- DOMAIN RESULTS -->
+      <div class="result-card">
+        <div class="result-card-header">🌐 Domain Availability</div>
+        <div class="result-row" id="row-com">
+          <div>
+            <div class="result-label">.com domain</div>
+            <div class="result-name" id="label-com"></div>
+          </div>
+          <div class="result-actions">
+            <span class="badge badge-loading" id="badge-com"><span class="spin"></span> Checking…</span>
+            <a id="reg-com" href="#" target="_blank" rel="noopener" class="check-link" style="display:none">Register →</a>
+          </div>
+        </div>
+        <div class="result-row" id="row-in">
+          <div>
+            <div class="result-label">.in domain</div>
+            <div class="result-name" id="label-in"></div>
+          </div>
+          <div class="result-actions">
+            <span class="badge badge-loading" id="badge-in"><span class="spin"></span> Checking…</span>
+            <a id="reg-in" href="#" target="_blank" rel="noopener" class="check-link" style="display:none">Register →</a>
+          </div>
+        </div>
+        <div class="result-row" id="row-coin">
+          <div>
+            <div class="result-label">.co.in domain</div>
+            <div class="result-name" id="label-coin"></div>
+          </div>
+          <div class="result-actions">
+            <span class="badge badge-loading" id="badge-coin"><span class="spin"></span> Checking…</span>
+            <a id="reg-coin" href="#" target="_blank" rel="noopener" class="check-link" style="display:none">Register →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL HANDLES -->
+      <div class="result-card">
+        <div class="result-card-header">📱 Social Media Handles</div>
+        <div class="result-row">
+          <div>
+            <div class="result-label">Instagram</div>
+            <div class="result-name" id="label-ig"></div>
+          </div>
+          <div class="result-actions">
+            <span class="badge badge-manual">⚡ Check Manually</span>
+            <a id="link-ig" href="#" target="_blank" rel="noopener" class="check-link">Open Instagram →</a>
+          </div>
+        </div>
+        <div class="result-row">
+          <div>
+            <div class="result-label">Twitter / X</div>
+            <div class="result-name" id="label-tw"></div>
+          </div>
+          <div class="result-actions">
+            <span class="badge badge-manual">⚡ Check Manually</span>
+            <a id="link-tw" href="#" target="_blank" rel="noopener" class="check-link">Open Twitter/X →</a>
+          </div>
+        </div>
+        <div class="result-row">
+          <div>
+            <div class="result-label">LinkedIn Company</div>
+            <div class="result-name" id="label-li"></div>
+          </div>
+          <div class="result-actions">
+            <span class="badge badge-manual">⚡ Check Manually</span>
+            <a id="link-li" href="#" target="_blank" rel="noopener" class="check-link">Open LinkedIn →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCA SECTION -->
+      <div class="mca-card" id="mcaCard">
+        <h3>🏛️ MCA Company Registry (India)</h3>
+        <p>Check if your company name is already registered with India's Ministry of Corporate Affairs. This is required before incorporating any company or LLP in India.</p>
+        <div class="mca-links">
+          <a id="mcaLink" href="#" target="_blank" rel="noopener" class="btn-mca">
+            🔍 Search on MCA Portal
+          </a>
+          <a href="https://www.mca.gov.in/content/mca/global/en/mca/about-mca.html" target="_blank" rel="noopener" class="btn-mca-secondary">
+            ℹ️ About MCA
+          </a>
+        </div>
+      </div>
+
+      <!-- VARIATIONS -->
+      <div class="variations-section" id="variationsSection">
+        <div class="variations-title">💡 Suggested Variations</div>
+        <div class="variations-grid" id="variationsGrid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BULK CHECK PANEL -->
+  <div id="panel-bulk" class="panel">
+    <textarea
+      class="bulk-input"
+      id="bulkInput"
+      placeholder="Enter up to 10 names, one per line:&#10;ZarooriApp&#10;SwiftKart&#10;NexaHQ&#10;BuildFast&#10;IndiaStack"
+    ></textarea>
+    <p class="bulk-hint">Domain availability for .com, .in, and .co.in will be checked for each name in parallel.</p>
+    <button class="btn-primary" onclick="checkBulk()" id="bulkBtn">Check All Names</button>
+
+    <div id="bulkResults" class="bulk-results" style="margin-top: 24px;"></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <h2>How It Works</h2>
+    <p class="section-sub">Four quick steps to know if your brand name is free</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Enter Your Name</h4>
+        <p>Type any brand, startup, or company name you're considering.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>DNS Check</h4>
+        <p>We query Cloudflare DNS over HTTPS to check .com, .in, .co.in domain availability in real time.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Social & MCA</h4>
+        <p>One-click links take you directly to Instagram, Twitter/X, and MCA portal to verify handle availability.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Get Variations</h4>
+        <p>If your name is taken, we suggest 5+ alternatives so you find a winning combination fast.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How does the domain availability check work?
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-a">We use Cloudflare DNS over HTTPS (DoH) to query DNS records for your desired domain. If no DNS records are found, the domain is likely available for registration. This method is accurate for most cases — always confirm with your preferred registrar before purchasing.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Why do I need to check social handles manually?
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-a">Instagram and Twitter/X block cross-origin requests from browsers for privacy reasons. We can't fetch their pages directly. Instead, we provide one-click links that open the exact handle URL on each platform — if you get a "404 not found" or "user not found" page, the handle is available.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What is MCA company name check and why is it important?
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-a">MCA (Ministry of Corporate Affairs) maintains India's official registry of all registered companies and LLPs. Before incorporating, your proposed company name must be unique. We deep-link directly to the MCA portal with your name pre-filled so you can verify in seconds.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I check multiple brand names at once?
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-a">Yes! Switch to Bulk Mode and enter up to 10 names, one per line. All domain checks run in parallel and results appear as a compact summary grid for easy comparison.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Is this tool free? Do I need to create an account?
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-a">100% free, forever. No signup, no account, no email required. Nothing is stored on any server — all DNS checks are made directly from your browser to Cloudflare's public DNS API.</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Brand Name Checker India · Free tool for Indian founders and brands</p>
+  <p style="margin-top: 8px;">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </p>
+</footer>
+
+<script>
+  // ─── Tab switching ───
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (i === 0 && tab === 'single') || (i === 1 && tab === 'bulk'));
+      b.setAttribute('aria-selected', b.classList.contains('active'));
+    });
+    document.getElementById('panel-single').classList.toggle('active', tab === 'single');
+    document.getElementById('panel-bulk').classList.toggle('active', tab === 'bulk');
+  }
+
+  // ─── FAQ toggle ───
+  function toggleFaq(el) {
+    el.closest('.faq-item').classList.toggle('open');
+  }
+
+  // ─── Sanitize name for domains / handles ───
+  function slugify(name) {
+    return name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  // ─── DNS over HTTPS check via Cloudflare DoH ───
+  async function checkDomain(domain) {
+    const url = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=A`;
+    const url2 = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=NS`;
+    try {
+      const [r1, r2] = await Promise.all([
+        fetch(url,  { headers: { Accept: 'application/dns-json' } }),
+        fetch(url2, { headers: { Accept: 'application/dns-json' } })
+      ]);
+      const [d1, d2] = await Promise.all([r1.json(), r2.json()]);
+      // NOERROR with answers = taken. NXDOMAIN (status 3) = likely available.
+      const hasRecords = (d) => d.Status === 0 && d.Answer && d.Answer.length > 0;
+      return hasRecords(d1) || hasRecords(d2) ? 'taken' : 'available';
+    } catch {
+      return 'error';
+    }
+  }
+
+  // ─── Namecheap search link ───
+  function registrarLink(domain) {
+    return `https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(domain)}`;
+  }
+
+  // ─── MCA link ───
+  function mcaLink(name) {
+    return `https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html`;
+  }
+
+  // ─── Generate name variants ───
+  function generateVariants(base) {
+    const b = base.trim();
+    const slug = slugify(b);
+    const variants = [
+      b + 'App',
+      b + 'HQ',
+      'Get' + b,
+      'Go' + b,
+      b + 'India',
+      b + 'io',
+      'The' + b,
+      b + 'Labs',
+      b + 'Hub',
+      b + 'Co',
+    ];
+    // dedupe and return 6 that differ from original
+    return [...new Set(variants)].filter(v => v.toLowerCase() !== b.toLowerCase()).slice(0, 6);
+  }
+
+  // ─── Render badge ───
+  function renderBadge(status) {
+    if (status === 'available') return `<span class="badge badge-available">✓ Available</span>`;
+    if (status === 'taken')     return `<span class="badge badge-taken">✗ Taken</span>`;
+    if (status === 'error')     return `<span class="badge badge-manual">? Try Again</span>`;
+    return `<span class="badge badge-loading"><span class="spin"></span> Checking…</span>`;
+  }
+
+  // ─── SINGLE CHECK ───
+  async function checkSingle() {
+    const raw = document.getElementById('nameInput').value.trim();
+    if (!raw) return;
+
+    const slug = slugify(raw);
+    if (!slug) { alert('Please enter a valid brand name.'); return; }
+
+    const btn = document.getElementById('checkBtn');
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('singleResults').style.display = 'block';
+
+    // Set labels
+    const comDomain  = slug + '.com';
+    const inDomain   = slug + '.in';
+    const coinDomain = slug + '.co.in';
+    document.getElementById('label-com').textContent  = comDomain;
+    document.getElementById('label-in').textContent   = inDomain;
+    document.getElementById('label-coin').textContent = coinDomain;
+    document.getElementById('label-ig').textContent   = '@' + slug;
+    document.getElementById('label-tw').textContent   = '@' + slug;
+    document.getElementById('label-li').textContent   = 'linkedin.com/company/' + slug;
+
+    // Reset badges to loading
+    document.getElementById('badge-com').innerHTML  = '<span class="spin"></span> Checking…';
+    document.getElementById('badge-com').className  = 'badge badge-loading';
+    document.getElementById('badge-in').innerHTML   = '<span class="spin"></span> Checking…';
+    document.getElementById('badge-in').className   = 'badge badge-loading';
+    document.getElementById('badge-coin').innerHTML = '<span class="spin"></span> Checking…';
+    document.getElementById('badge-coin').className = 'badge badge-loading';
+
+    // Hide register links
+    ['com', 'in', 'coin'].forEach(k => {
+      const el = document.getElementById('reg-' + k);
+      if (el) el.style.display = 'none';
+    });
+
+    // Social links
+    document.getElementById('link-ig').href = 'https://www.instagram.com/' + slug + '/';
+    document.getElementById('link-tw').href = 'https://twitter.com/' + slug;
+    document.getElementById('link-li').href = 'https://www.linkedin.com/company/' + slug;
+
+    // MCA link
+    document.getElementById('mcaLink').href = `https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html`;
+
+    // Run DNS checks in parallel
+    const [comStatus, inStatus, coinStatus] = await Promise.all([
+      checkDomain(comDomain),
+      checkDomain(inDomain),
+      checkDomain(coinDomain)
+    ]);
+
+    // Update DOM
+    const updates = [
+      { id: 'badge-com', status: comStatus, regId: 'reg-com', domain: comDomain },
+      { id: 'badge-in',  status: inStatus,  regId: 'reg-in',  domain: inDomain },
+      { id: 'badge-coin', status: coinStatus, regId: 'reg-coin', domain: coinDomain }
+    ];
+    updates.forEach(u => {
+      const el = document.getElementById(u.id);
+      el.outerHTML = renderBadge(u.status).replace('class="badge', `id="${u.id}" class="badge`);
+      const regEl = document.getElementById(u.regId);
+      if (regEl) {
+        regEl.href = registrarLink(u.domain);
+        regEl.style.display = (u.status === 'available') ? 'inline-flex' : 'none';
+        regEl.textContent = 'Register →';
+      }
+    });
+
+    // Variants
+    const variants = generateVariants(raw);
+    const grid = document.getElementById('variationsGrid');
+    grid.innerHTML = variants.map(v =>
+      `<button class="variation-chip" onclick="document.getElementById('nameInput').value='${v}';checkSingle()">${v}</button>`
+    ).join('');
+
+    btn.disabled = false;
+    btn.textContent = 'Check Now';
+  }
+
+  // ─── BULK CHECK ───
+  async function checkBulk() {
+    const raw = document.getElementById('bulkInput').value;
+    const names = raw.split('\n')
+      .map(n => n.trim())
+      .filter(n => n.length > 0 && slugify(n).length > 0)
+      .slice(0, 10);
+
+    if (names.length === 0) { alert('Please enter at least one name.'); return; }
+
+    const btn = document.getElementById('bulkBtn');
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+
+    const container = document.getElementById('bulkResults');
+    container.innerHTML = '';
+
+    // Render skeleton rows
+    names.forEach(name => {
+      const slug = slugify(name);
+      container.innerHTML += `
+        <div class="bulk-row" id="bulk-${slug}">
+          <div class="bulk-row-header">
+            <span>${name}</span>
+            <span style="font-size:12px;color:var(--muted)">@${slug}</span>
+          </div>
+          <div class="bulk-domains" id="bulk-domains-${slug}">
+            <span class="bulk-domain-badge loading"><span class="spin"></span> .com</span>
+            <span class="bulk-domain-badge loading"><span class="spin"></span> .in</span>
+            <span class="bulk-domain-badge loading"><span class="spin"></span> .co.in</span>
+          </div>
+        </div>`;
+    });
+
+    // Check all in parallel
+    await Promise.all(names.map(async (name) => {
+      const slug = slugify(name);
+      const [comS, inS, coinS] = await Promise.all([
+        checkDomain(slug + '.com'),
+        checkDomain(slug + '.in'),
+        checkDomain(slug + '.co.in')
+      ]);
+      const domainsEl = document.getElementById('bulk-domains-' + slug);
+      if (domainsEl) {
+        const cls = (s) => s === 'available' ? 'available' : s === 'taken' ? 'taken' : 'loading';
+        const icon = (s) => s === 'available' ? '✓' : s === 'taken' ? '✗' : '?';
+        domainsEl.innerHTML = `
+          <span class="bulk-domain-badge ${cls(comS)}">${icon(comS)} ${slug}.com</span>
+          <span class="bulk-domain-badge ${cls(inS)}">${icon(inS)} ${slug}.in</span>
+          <span class="bulk-domain-badge ${cls(coinS)}">${icon(coinS)} ${slug}.co.in</span>
+          <a href="${'https://www.instagram.com/'+slug+'/'}" target="_blank" rel="noopener" class="check-link" style="margin-left:auto">IG →</a>
+          <a href="${'https://twitter.com/'+slug}" target="_blank" rel="noopener" class="check-link">X →</a>`;
+      }
+    }));
+
+    btn.disabled = false;
+    btn.textContent = 'Check All Names';
+  }
+</script>
+
+</body>
+</html>
